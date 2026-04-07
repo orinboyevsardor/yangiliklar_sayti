@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangiliklar Ro'yxati</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; margin: 20px; }
+        .news-item { border-bottom: 1px solid #ccc; padding: 10px 0; }
+        h2 { color: #2c3e50; }
+        .meta { color: #7f8c8d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h1>Barcha Yangiliklar</h1>
+
+    {% for news in news_list %}
+        <div class="news-item">
+            <h2>{{ news.title }}</h2>
+            <p class="meta">Slug: {{ news.slug }} | Sana: {{ news.publish_time }}</p>
+            <p>{{ news.body|truncatewords:20 }}</p> 
+            <a href="{% url 'news_detail_page' news.pk  %}">Batafsil o'qish...</a>
+        </div>
+    {% empty %}
+        <p>Hozircha yangiliklar yo'q.</p>
+    {% endfor %}
+
+</body>
+</html>

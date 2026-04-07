@@ -1,0 +1,51 @@
+{% extends "news/base.html" %}
+{% load static %}
+
+{% block title %}{{ news.title }}{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h1 class="fw-bold text-dark mb-3">{{ news.title }}</h1>
+            
+            <div class="d-flex align-items-center text-muted mb-4 border-bottom pb-3">
+                <span class="me-3"><i class="bi bi-calendar3"></i> {{ news.publish_time|date:"d-M, Y" }}</span>
+                <span><i class="bi bi-eye"></i> Mahalliy xabarlar</span>
+            </div>
+
+            <div class="main-news-image mb-4 shadow-sm rounded overflow-hidden">
+                <img src="{{ news.image.url }}" class="img-fluid w-100" alt="{{ news.title }}" style="max-height: 500px; object-fit: cover;">
+            </div>
+
+            <div class="news-body lh-lg" style="font-size: 1.15rem; text-align: justify; color: #333;">
+                {{ news.body|linebreaks }}
+            </div>
+
+            <div class="mt-5 border-top pt-4">
+                <a href="{% url 'all_news_list' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Orqaga qaytish
+                </a>
+            </div>
+        </div>
+    </div>
+    {% if request.user.is_authenticated and request.user.is_superuser %}
+    <div class="row justify-content-center ">
+        <a href="{% url 'news_update' news.slug %}" style="color: black; font-size: 20px; margin-left: 50px;">Tahrirlash</a>
+        <a href="{% url 'news_delete' news.slug %}" style="color: red; font-size: 20px; margin-left: 50px;">O'shirish</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .news-body p {
+        margin-bottom: 1.5rem;
+    }
+    .main-news-image img {
+        transition: transform 0.5s ease;
+    }
+    .main-news-image:hover img {
+        transform: scale(1.02);
+    }
+</style>
+{% endblock content %}

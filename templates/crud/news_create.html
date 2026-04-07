@@ -1,0 +1,151 @@
+{% extends "news/base.html" %}
+{% load static %}
+
+{% block title %}Yangilik qo'shish{% endblock title %}
+
+{% block content %}
+<style>
+    /* Kontent qo'shish sahifasi uchun kengaytirilgan karta dizayni */
+    .content-card {
+        background: #ffffff;
+        border-radius: 4px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+        border: 1px solid #e1e5eb;
+        max-width: 800px; /* Yangilik yozishga qulay bo'lishi uchun kengroq qildik */
+        margin: 40px auto 60px auto; 
+    }
+    .content-header {
+        background: #222222;
+        color: white;
+        text-align: center;
+        padding: 25px 20px;
+    }
+    .content-header h3 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 22px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .content-body {
+        padding: 30px 40px;
+    }
+    .content-description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+        font-size: 15px;
+        border-bottom: 2px solid #ce72cc;
+        padding-bottom: 15px;
+        display: block;
+        width: 100%;
+    }
+    
+    /* Django form dizayni: Endi textarea va select ham bor */
+    .custom-django-form p {
+        margin-bottom: 20px;
+    }
+    .custom-django-form label {
+        font-size: 13px;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        display: block;
+        font-weight: bold;
+    }
+    
+    /* Rasm joylash, matn yozish va ro'yxat uchun umumiy dizayn */
+    .custom-django-form input[type="text"],
+    .custom-django-form input[type="file"],
+    .custom-django-form textarea,
+    .custom-django-form select {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 15px;
+        color: #333;
+        background: #fdfdfd;
+        border: 1px solid #e8e8e8;
+        border-radius: 3px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+        font-family: inherit;
+    }
+    
+    /* Textarea (yangilik matni) pastga tortib cho'zilishi uchun */
+    .custom-django-form textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .custom-django-form input:focus,
+    .custom-django-form textarea:focus,
+    .custom-django-form select:focus {
+        outline: none;
+        border-color: #ce72cc;
+        background: #ffffff;
+    }
+    
+    /* Fayl yuklash tugmasini chiroyliroq qilish */
+    .custom-django-form input[type="file"] {
+        padding: 8px 10px;
+        background: #f4f7f6;
+    }
+
+    .custom-django-form ul.errorlist {
+        color: #e74c3c;
+        list-style: none;
+        padding: 0;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+    .custom-django-form .helptext {
+        font-size: 12px;
+        color: #999;
+        display: block;
+        margin-top: 8px;
+        line-height: 1.5;
+    }
+    
+    .btn-submit {
+        background: #ce72cc;
+        color: #ffffff;
+        border: none;
+        padding: 14px 20px;
+        border-radius: 3px;
+        font-weight: bold;
+        text-transform: uppercase;
+        width: 100%;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-size: 15px;
+        margin-top: 20px;
+    }
+    .btn-submit:hover {
+        background: #b55cbb;
+    }
+</style>
+
+<div class="content-card">
+    
+    <div class="content-header">
+        <h3>Yangi yangilik qo'shish</h3>
+    </div>
+    
+    <div class="content-body">
+        <span class="content-description">Saytga yangi maqola yoki xabar joylash uchun quyidagi formani to'liq to'ldiring.</span>
+        
+        <form method="post" enctype="multipart/form-data" novalidate class="custom-django-form">
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <button type="submit" class="btn-submit">
+                Yangilikni saqlash va nashr etish
+            </button>
+        </form>
+    </div>
+    
+</div>
+{% endblock content %}

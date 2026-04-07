@@ -1,0 +1,56 @@
+{% extends "news/base.html" %}
+{% load static %}
+
+{% block title %}O'chirish: {{ news.title|truncatewords:3 }}{% endblock title %}
+
+{% block content %}
+<br><br><br>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2 text-center">
+            
+            <div class="panel panel-danger">
+                
+                <div class="panel-heading">
+                    <h2 class="panel-title text-danger">
+                        <b>DIQQAT: YANGILIKNI O'CHIRISH</b>
+                    </h2>
+                </div>
+                
+                <div class="panel-body">
+                    <br>
+                    <h4 class="text-muted">Siz ushbu maqolani butunlay o'chirib tashlamoqchisiz:</h4>
+                    <br>
+                    
+                    <blockquote>
+                        <p class="text-primary"><b>"{{ news.title }}"</b></p>
+                    </blockquote>
+                    
+                    <br>
+                    <p class="text-danger">
+                        <b>Bu amalni ortga qaytarib bo'lmaydi. Haqiqatan ham tasdiqlaysizmi?</b>
+                    </p>
+                    <br>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <a href="javascript:history.back()" class="btn btn-default btn-lg">
+                            Yo'q, orqaga
+                        </a>
+                        
+                        &nbsp;&nbsp;&nbsp;
+                        
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            Ha, o'chirib tashlash
+                        </button>
+                    </form>
+                    <br>
+                </div>
+                
+            </div>
+
+        </div>
+    </div>
+</div>
+<br><br><br>
+{% endblock content %}

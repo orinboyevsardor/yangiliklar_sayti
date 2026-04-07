@@ -1,0 +1,148 @@
+{% extends "news/base.html" %}
+{% load static %}
+
+{% block title %}Foydalanuvchilarni ro'yxatdan o'tkazish{% endblock title %}
+
+{% block content %}
+<style>
+    /* Barcha avtorizatsiya sahifalari uchun yagona karta dizayni */
+    .auth-card {
+        background: #ffffff;
+        border-radius: 4px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+        border: 1px solid #e1e5eb;
+        max-width: 600px; 
+        margin: 40px auto 60px auto; 
+    }
+    .auth-header {
+        background: #222222;
+        color: white;
+        text-align: center;
+        padding: 25px 20px;
+    }
+    .auth-header h3 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 22px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .auth-body {
+        padding: 30px 40px;
+    }
+    .auth-description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+        font-size: 15px;
+        border-bottom: 2px solid #ce72cc;
+        padding-bottom: 15px;
+        display: block;
+        width: 100%;
+    }
+    
+    /* Django form dizayni */
+    .custom-django-form p {
+        margin-bottom: 20px;
+    }
+    .custom-django-form label {
+        font-size: 12px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        display: block;
+        font-weight: bold;
+    }
+    .custom-django-form input {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 15px;
+        color: #333;
+        background: #fdfdfd;
+        border: 1px solid #e8e8e8;
+        border-radius: 3px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+    }
+    .custom-django-form input:focus {
+        outline: none;
+        border-color: #ce72cc;
+    }
+    .custom-django-form ul.errorlist {
+        color: #e74c3c;
+        list-style: none;
+        padding: 0;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+    .custom-django-form .helptext {
+        font-size: 12px;
+        color: #999;
+        display: block;
+        margin-top: 8px;
+        line-height: 1.5;
+    }
+    
+    .btn-submit {
+        background: #ce72cc;
+        color: #ffffff;
+        border: none;
+        padding: 14px 20px;
+        border-radius: 3px;
+        font-weight: bold;
+        text-transform: uppercase;
+        width: 100%;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-size: 14px;
+        margin-top: 15px;
+    }
+    .btn-submit:hover {
+        background: #b55cbb;
+    }
+    
+    .auth-footer {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 14px;
+        border-top: 1px solid #eeeeee;
+        padding-top: 20px;
+    }
+    .auth-footer a {
+        color: #ce72cc;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="auth-card">
+    
+    <div class="auth-header">
+        <h3>Ro'yxatdan o'tish</h3>
+    </div>
+    
+    <div class="auth-body">
+        <span class="auth-description">Saytning to'liq imkoniyatlaridan foydalanish uchun quyidagi formani to'ldiring.</span>
+        
+        <form method="post" novalidate class="custom-django-form">
+            {% csrf_token %}
+            
+            {{ user_form.as_p }}
+            
+            <button type="submit" class="btn-submit">
+                Ro'yxatdan o'tish
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Allaqachon ro'yxatdan o'tganmisiz? <a href="{% url 'login' %}">Tizimga kirish</a>
+        </div>
+    </div>
+    
+</div>
+{% endblock content %}

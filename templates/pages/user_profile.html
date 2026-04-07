@@ -1,0 +1,190 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block title %}Foydalanuvchi profili{% endblock title %}
+
+{% block content %}
+<style>
+    /* Maxsus dizayn: Asosiy shablon CSS'i bilan to'liq uyg'unlashgan */
+    .profile-wrapper {
+        background-color: #f4f7f6;
+        padding: 50px 15px;
+        min-height: 70vh;
+    }
+    .profile-card {
+        background: #ffffff;
+        border-radius: 4px; /* Shablon burchakli bo'lgani uchun silliqlikni kamaytirdik */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+        border: 1px solid #e1e5eb;
+    }
+    .profile-header {
+        background: #222222; /* Navbar bilan bir xil qora rang */
+        color: white;
+        text-align: center;
+        padding: 35px 20px 60px 20px;
+    }
+    .profile-avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #ffffff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin-top: -65px;
+        background: #fff;
+        /* Rasm ustiga hover bo'lgandagi yumshoq o'tish */
+        transition: box-shadow 0.3s ease; 
+        display: inline-block;
+    }
+    
+    /* !!! YENGI QO'SHILGAN QISMI: Hover effektini o'chirish !!! */
+    /* Shablonning global rangli overlayini olib tashlaydi */
+    a.profile-avatar-link:hover {
+        text-decoration: none !important;
+        background-color: transparent !important;
+    }
+    a.profile-avatar-link:hover .profile-avatar {
+        /* Overlay o'rniga faqat soya biroz kuchayadi (kichik interaktivlik) */
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        /* Agar rasm xiralashsa, bu uni to'xtatadi */
+        opacity: 1 !important; 
+    }
+    /* !!! YENGI QISMI TUGADI !!! */
+
+    .info-group {
+        margin-bottom: 20px;
+    }
+    .info-label {
+        font-size: 12px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+        display: block;
+        font-weight: bold;
+    }
+    .info-value {
+        font-size: 15px;
+        color: #333;
+        background: #fdfdfd;
+        border: 1px solid #e8e8e8;
+        padding: 12px 15px;
+        border-radius: 3px;
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .profile-actions {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 1px solid #eeeeee;
+    }
+    .btn-custom {
+        padding: 12px 20px;
+        border-radius: 3px;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase; /* Shablondagi tugmalar odatda katta harfda bo'ladi */
+        text-align: center;
+        transition: all 0.3s ease;
+        flex: 1;
+        min-width: 160px;
+        font-size: 13px;
+    }
+    .btn-edit-pass {
+        background: #ffffff;
+        color: #222222;
+        border: 2px solid #222222;
+    }
+    .btn-edit-pass:hover {
+        background: #222222;
+        color: #ffffff;
+        text-decoration: none;
+    }
+    .btn-logout {
+        background: #ce72cc; /* Latest News foniga moslashtirilgan binafsha rang */
+        color: #ffffff;
+        border: 2px solid #ce72cc;
+        cursor: pointer;
+        width: 100%;
+    }
+    .btn-logout:hover {
+        background: #b55cbb;
+        border-color: #b55cbb;
+    }
+</style>
+
+<div class="profile-wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2 mx-auto" style="max-width: 700px;">
+                
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <h2 style="margin: 0; font-weight: 700; font-size: 26px; text-transform: uppercase; letter-spacing: 1px;">Xush kelibsiz, {{ user.username }}!</h2>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 0 20px;">
+                        {% if profile.photo %}
+                            <a href="#" class="profile-avatar-link">
+                                <img src="{{ profile.photo.url }}" alt="Profil rasmi" class="profile-avatar">
+                            </a>
+                        {% else %}
+                            <div class="profile-avatar" style="display:inline-flex; align-items:center; justify-content:center; background:#ce72cc; color:white; font-size:50px; font-weight:bold;">
+                                {{ user.username|make_list|first|upper }}
+                            </div>
+                        {% endif %}
+                        
+                        <p style="margin-top: 15px; color: #666; font-size: 15px;">
+                            Tug'ilgan yilingiz: <strong>{{ profile.date_of_birth|default:"Kiritilmagan" }}</strong>
+                        </p>
+                    </div>
+
+                    <div style="padding: 10px 40px 40px 40px;">
+                        <h4 style="margin-bottom: 25px; font-size: 18px; color: #222; border-bottom: 2px solid #ce72cc; display: inline-block; padding-bottom: 8px; text-transform: uppercase; font-weight: 700;">Shaxsiy ma'lumotlar</h4>
+                        
+                        <div class="info-group">
+                            <label class="info-label">Username</label>
+                            <span class="info-value">{{ user.username }}</span>
+                        </div>
+                        
+                        <div class="info-group">
+                            <label class="info-label">Elektron pochta</label>
+                            <span class="info-value">{{ user.email|default:"Kiritilmagan" }}</span>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-group">
+                                    <label class="info-label">Ismingiz</label>
+                                    <span class="info-value">{{ user.first_name|default:"Kiritilmagan" }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-group">
+                                    <label class="info-label">Familiyangiz</label>
+                                    <span class="info-value">{{ user.last_name|default:"Kiritilmagan" }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-actions">
+                            <a href="{% url 'password_change' %}" class="btn-custom btn-edit-pass">Parolni almashtirish</a>
+                            
+                            <form action="{% url 'logout' %}" method="post" style="margin: 0; flex: 1; display: flex;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-custom btn-logout">Tizimdan chiqish</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
